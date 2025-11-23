@@ -1,0 +1,84 @@
+# 第三方 API 统一集成引擎 - Git 忽略文件
+
+# ========== 敏感信息 ==========
+.env                           # 环境变量文件（包含 API Key 等敏感信息）
+.env.local                     # 本地环境变量
+.env.*.local                   # 本地环境变量变体
+*.key                          # 密钥文件
+*.pem                          # 证书文件
+*.p12                          # PKCS12 证书
+secrets/                       # 密钥目录
+credentials.json               # 凭证文件
+
+# ========== Python ==========
+__pycache__/                   # Python 字节码缓存
+**/__pycache__/                # Python 字节码缓存（所有层级）
+*.py[cod]                      # Python 编译文件
+*.pyc                          # Python 编译文件（明确指定）
+*.pyo                          # Python 优化文件
+*.pyd                          # Python 扩展模块
+*$py.class                     # Python 类文件
+*.so                           # Python 扩展模块
+.Python                        # Python 环境标识
+build/                         # 构建目录
+develop-eggs/                  # 开发环境
+dist/                          # 分发目录
+downloads/                     # 下载目录
+eggs/                          # 鸡蛋文件
+.eggs/                         # 鸡蛋目录
+lib/                           # 库目录
+lib64/                         # 64位库目录
+parts/                         # 部分文件
+sdist/                         # 源码分发
+var/                           # 变量目录
+wheels/                        # 轮子文件
+*.egg-info/                    # 包信息
+.installed.cfg                 # 安装配置
+*.egg                          # 鸡蛋文件
+MANIFEST                       # 清单文件
+
+# ========== 虚拟环境 ==========
+venv/                         # 虚拟环境
+env/                           # 环境目录
+ENV/                           # 环境目录
+.venv/                         # 虚拟环境（隐藏）
+virtualenv/                    # 虚拟环境目录
+
+# ========== IDE ==========
+.vscode/                       # VS Code 配置
+.idea/                         # PyCharm/IntelliJ IDEA 配置
+*.swp                          # Vim 交换文件
+*.swo                          # Vim 交换文件
+*~                             # 备份文件
+.DS_Store                      # macOS 系统文件
+Thumbs.db                      # Windows 缩略图
+
+# ========== 日志文件 ==========
+*.log                          # 日志文件
+*.log.*                        # 日志文件变体
+api_call_logs.jsonl            # API 调用日志（可能包含敏感信息）
+logs/                          # 日志目录
+
+# ========== 测试和临时文件 ==========
+.pytest_cache/                 # pytest 缓存
+.coverage                       # 覆盖率报告
+htmlcov/                       # HTML 覆盖率报告
+.tox/                          # tox 测试环境
+.hypothesis/                   # hypothesis 测试数据
+*.tmp                          # 临时文件
+*.temp                         # 临时文件
+test_output/                   # 测试输出目录
+
+# ========== 配置文件（包含敏感信息）==========
+# config/api_config.yaml  
+
+# ========== 其他 ==========
+*.bak                          # 备份文件
+*.orig                         # 合并冲突文件
+.cache/                        # 缓存目录
+.mypy_cache/                   # mypy 缓存
+.dmypy.json                    # mypy 守护进程
+dmypy.json                     # mypy 守护进程
+.pyre/                         # Pyre 类型检查器
+.pytype/                       # pytype 类型检查器
+cython_debug/                  # Cython 调试目录

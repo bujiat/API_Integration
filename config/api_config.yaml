@@ -1,0 +1,75 @@
+# Third-party API Unified Integration Engine Configuration File
+
+vault:
+  url: http://localhost:8200  # Vault 服务器地址
+  token: your_vault_token_here  # Vault 访问令牌（请替换为实际值，或使用环境变量）
+# Email service configuration
+email:
+  provider: sendgrid  # Main service provider: sendgrid / mailgun / microsoft_graph
+  fallback: null  # Backup service provider (switch when the primary service provider fails)
+  # 密钥管理方式（二选一）
+  # 方式1：从环境变量读取（简化版，测试用）
+  api_key_env: SENDGRID_API_KEY 
+  # 方式2：从Vault读取（生产环境）
+  vault_path: email/sendgrid_key  # Vault中的密钥路径（相对于secret挂载点，不需要包含secret/前缀）
+  # 默认参数（非敏感信息，可以直接写在配置文件中）
+  default_from: your_email@example.com     # 默认发件人邮箱（请替换为实际邮箱）
+  domain: company.com                    # Mailgun需要的域名（可选）
+
+
+# 第2类：电子签名服务配置
+signature:
+  provider: pandadoc  # 主服务商: docusign / pandadoc
+  fallback: docusign  # 备用服务商（主服务商失败时切换）
+  # 密钥管理方式（二选一）
+  # 方式1：从环境变量读取（简化版，测试用）
+  api_key_env: PANDADOC_API_KEY  # 或 DOCUSIGN_ACCESS_TOKEN
+  # 方式2：从Vault读取（生产环境）
+  vault_path: signature/pandadoc_key  # Vault中的密钥路径
+  # 默认参数（非敏感信息，可以直接写在配置文件中）
+  default_account_id: null  # DocuSign 需要，PandaDoc 不需要
+
+# 第3类：对象存储服务配置
+storage:
+  provider: s3  # 主服务商: s3 / minio
+  fallback: minio  # 备用服务商（主服务商失败时切换）
+  # 密钥管理方式（二选一）
+  # 方式1：从环境变量读取（简化版，测试用）
+  access_key_env: AWS_ACCESS_KEY_ID  # 或 MINIO_ACCESS_KEY
+  secret_key_env: AWS_SECRET_ACCESS_KEY  # 或 MINIO_SECRET_KEY
+  # 方式2：从Vault读取（生产环境）
+  access_key_path: storage/aws_access_key  # Vault中的密钥路径
+  secret_key_path: storage/aws_secret_key  # Vault中的密钥路径
+  # 默认参数（非敏感信息，可以直接写在配置文件中）
+  default_bucket: "my-bucket"  # 默认存储桶名称
+  region: "us-east-1"  # AWS S3 区域（MinIO 不需要）
+  endpoint: null  # MinIO 端点（如 "http://localhost:9000"），S3 不需要
+
+# 第4类：搜索服务配置
+search:
+  provider: google  # 主服务商: google
+  # 密钥管理方式（二选一）
+  # 方式1：从环境变量读取（简化版，测试用）
+  api_key_env: GOOGLE_API_KEY
+  search_engine_id_env: GOOGLE_SEARCH_ENGINE_ID  # 可选，如果配置了 default_search_engine_id 则不需要
+  # 方式2：从Vault读取（生产环境）
+  api_key_path: search/google_api_key  # Vault中的密钥路径
+  # 默认参数（非敏感信息，可以直接写在配置文件中）
+  default_search_engine_id: null  # Google Custom Search Engine ID (CX)
+
+# 第5类：实体信件服务配置
+letter:
+  provider: lob  # 主服务商: lob
+  # 密钥管理方式（二选一）
+  # 方式1：从环境变量读取（简化版，测试用）
+  api_key_env: LOB_API_KEY
+  # 方式2：从Vault读取（生产环境）
+  api_key_path: letter/lob_key  # Vault中的密钥路径
+  # 默认参数（非敏感信息，可以直接写在配置文件中）
+  default_from_address:  # 默认发件人地址
+    name: "公司名称"
+    street: "XX路XX号"
+    city: "北京"
+    state: "北京"
+    zip: "100000"
+    country: "CN"
