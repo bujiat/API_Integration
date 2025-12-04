@@ -198,6 +198,7 @@ class EmailApiManager:
             fallback_provider = self.email_config.get("fallback")
             
             if fallback_provider and fallback_provider != provider:
+                fallback_log_entry = None
                 try:
                     print(f"The primary service provider {provider} failed, switching to the backup service provider.: {fallback_provider}")
 
@@ -227,11 +228,12 @@ class EmailApiManager:
                     return result
                     
                 except Exception as e2:
-                    self.api_logger.log_result(
-                        log_entry=fallback_log_entry,
-                        response={"success": False},
-                        error=str(e2)
-                    )
+                    if fallback_log_entry:
+                        self.api_logger.log_result(
+                            log_entry=fallback_log_entry,
+                            response={"success": False},
+                            error=str(e2)
+                        )
                     print(f"The backup service provider {fallback_provider} also failed.: {e2}")
             
             return {

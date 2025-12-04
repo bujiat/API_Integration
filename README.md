@@ -2,6 +2,7 @@
 
 一个通用的第三方 API 调用框架，整合 5 类主流 API（邮件、电子签名、对象存储、搜索、实体信件），提供标准化调用接口与配置化管理。
 
+
 ## ✨ 核心特性
 
 - **统一接口**：为同类 API 定义通用方法，屏蔽服务商差异
@@ -33,13 +34,32 @@
 
 ## 🚀 快速开始
 
-### 1. 安装依赖
+### 1. 克隆项目
+
+```bash
+git clone <repository_url>
+cd third_party_api
+```
+
+### 2. 创建虚拟环境（推荐）
+
+```bash
+# Windows
+python -m venv venv
+venv\Scripts\activate
+
+# Linux/Mac
+python3 -m venv venv
+source venv/bin/activate
+```
+
+### 3. 安装依赖
 
 ```bash
 pip install -r requirement.txt
 ```
 
-### 2. 配置环境变量
+### 4. 配置环境变量
 
 创建 `.env` 文件（项目根目录）：
 
@@ -63,7 +83,9 @@ GOOGLE_SEARCH_ENGINE_ID=your_search_engine_id
 LOB_API_KEY=your_lob_api_key
 ```
 
-### 3. 配置服务商
+**注意**：`.env` 文件包含敏感信息，不要提交到 Git。项目已配置 `.gitignore` 忽略此文件。
+
+### 5. 配置服务商
 
 编辑 `config/api_config.yaml`：
 
@@ -97,7 +119,36 @@ letter:
   api_key_env: LOB_API_KEY
 ```
 
-### 4. 使用示例
+### 6. 运行示例
+
+```bash
+# 测试邮件发送
+python examples/email_demo.py
+
+# 测试电子签名
+python examples/signature_demo.py
+
+# 测试对象存储
+python examples/storage_demo.py
+
+# 测试搜索
+python examples/search_demo.py
+
+# 测试实体信件
+python examples/letter_demo.py
+```
+
+### 7. 运行测试
+
+```bash
+# 运行所有测试
+pytest
+
+# 运行测试并显示覆盖率
+pytest --cov=core --cov=utils --cov-report=html
+```
+
+### 8. 使用示例
 
 #### 发送邮件
 
@@ -276,7 +327,24 @@ email:
 
 ## 🧪 测试
 
-运行测试脚本：
+### 运行单元测试
+
+```bash
+# 运行所有测试
+pytest
+
+# 运行特定测试文件
+pytest tests/test_config_loader.py
+
+# 运行测试并显示覆盖率
+pytest --cov=core --cov=utils --cov-report=html
+
+# 查看覆盖率报告（HTML）
+# Windows: start htmlcov/index.html
+# Linux/Mac: open htmlcov/index.html
+```
+
+### 运行示例脚本
 
 ```bash
 # 测试邮件发送
@@ -306,6 +374,17 @@ python examples/letter_demo.py
 - `sendgrid` - SendGrid SDK
 - `msal` - Microsoft Graph 认证
 - `boto3` - AWS S3 SDK
+- `pytest` - 测试框架
+- `pytest-cov` - 测试覆盖率
+
+## 📚 文档
+
+详细文档请参考 `docs/` 目录：
+
+- [架构设计文档](docs/ARCHITECTURE.md) - 系统架构、设计模式、数据流
+- [开发文档](docs/DEVELOPMENT.md) - 开发环境搭建、开发指南、代码规范
+- [测试文档](docs/TESTING.md) - 测试框架、测试用例、最佳实践
+- [部署文档](docs/DEPLOYMENT.md) - 部署方式、配置说明、故障排查
 
 ## 🎯 核心优势
 
@@ -319,7 +398,4 @@ python examples/letter_demo.py
 
 本项目为学习项目，仅供参考使用。
 
-## 🤝 贡献
-
-欢迎提交 Issue 和 Pull Request！
 

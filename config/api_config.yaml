@@ -2,19 +2,19 @@
 
 vault:
   url: http://localhost:8200  # Vault 服务器地址
-  token: your_vault_token_here  # Vault 访问令牌（请替换为实际值，或使用环境变量）
+  token: myroot  # Vault 访问令牌（开发模式默认 token）
 # Email service configuration
 email:
   provider: sendgrid  # Main service provider: sendgrid / mailgun / microsoft_graph
   fallback: null  # Backup service provider (switch when the primary service provider fails)
   # 密钥管理方式（二选一）
   # 方式1：从环境变量读取（简化版，测试用）
-  api_key_env: SENDGRID_API_KEY 
+  api_key_env: SENDGRID_API_KEY  
   # 方式2：从Vault读取（生产环境）
-  vault_path: email/sendgrid_key  # Vault中的密钥路径（相对于secret挂载点，不需要包含secret/前缀）
+  # vault_path: email/sendgrid_key  # Vault中的密钥路径（相对于secret挂载点，不需要包含secret/前缀）
   # 默认参数（非敏感信息，可以直接写在配置文件中）
   default_from: your_email@example.com     # 默认发件人邮箱（请替换为实际邮箱）
-  domain: company.com                    # Mailgun需要的域名（可选）
+  domain: null                   # Mailgun需要的域名（可选）
 
 
 # 第2类：电子签名服务配置
